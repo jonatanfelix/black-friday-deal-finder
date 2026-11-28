@@ -31,6 +31,8 @@
           '<span class="sale">' + F.money(deal.salePrice) + '</span>' +
           '<span class="was"><span class="was-k">list</span> <span class="was-p">' + F.money(deal.listPrice) + '</span></span>' +
           '<span class="off" title="saving off the ' + esc(F.money(deal.listPrice)) + ' list price">' + F.discount(deal.discountPct) + '</span>' +
+          '<span class="save" title="absolute saving off the ' + esc(F.money(deal.listPrice)) + ' list price">' +
+            F.money(Math.round(deal.listPrice - deal.salePrice)) + ' off</span>' +
         '</div>' +
         '<p class="evidence"><span class="sr">' + esc(label) + ': </span>' + esc(hint) + '</p>' +
         '<p class="note">' + esc(deal.note) + '</p>' +

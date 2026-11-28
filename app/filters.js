@@ -4,8 +4,8 @@
 
   var SIGNALS = [
     { key: "new-low", label: "New low", rank: 0, hint: "at or below the reported low" },
-    { key: "strong", label: "Strong", rank: 1, hint: "below the recent average" },
-    { key: "routine", label: "Routine", rank: 2, hint: "ordinary sale" },
+    { key: "strong", label: "Strong", rank: 1, hint: "deep cut against the store's own list price" },
+    { key: "routine", label: "Routine", rank: 2, hint: "ordinary sale cut" },
     { key: "inflated", label: "Inflated", rank: 3, hint: "reference price looks soft" }
   ];
 

@@ -1,5 +1,5 @@
 [
   { "file": "1-grid.png", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "2-filtered.png", "path": "#q=16gb&cat=Laptops&min=20", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-filtered.png", "path": "#cat=Laptops&min=20", "viewport": { "width": 1280, "height": 800 } },
   { "file": "3-phone.png", "path": "#/", "viewport": { "width": 390, "height": 844 } }
 ]
