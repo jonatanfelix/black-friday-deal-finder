@@ -17,19 +17,22 @@
     var url = esc(deal.url);
     var sourceUrl = esc(deal.source && deal.source.url);
     var sourceName = esc(deal.source && deal.source.name);
-    var label = F.LABEL[deal.signal] || deal.signal;
+    var key = deal.signal;
+    var label = F.LABEL[key] || key;
+    var hint = signalHint(key);
     return (
-      '<article class="deal" data-signal="' + esc(deal.signal) + '" data-id="' + esc(deal.id) + '">' +
+      '<article class="deal" data-signal="' + esc(key) + '" data-id="' + esc(deal.id) + '">' +
         '<div class="deal-top">' +
           '<span class="store" title="' + esc(deal.store) + '">' + esc(deal.store) + '</span>' +
-          '<span class="verdict ' + esc(deal.signal) + '" title="' + esc(signalHint(deal.signal)) + '">' + esc(label) + '</span>' +
+          '<span class="verdict ' + esc(key) + '">' + esc(label) + '</span>' +
         '</div>' +
         '<h2 class="product"><a href="' + url + '" target="_blank" rel="noopener">' + esc(deal.product) + '</a></h2>' +
         '<div class="prices">' +
           '<span class="sale">' + F.money(deal.salePrice) + '</span>' +
-          '<span class="was">' + F.money(deal.listPrice) + '</span>' +
-          '<span class="off" title="discount from the usual price">' + F.discount(deal.discountPct) + '</span>' +
+          '<span class="was"><span class="was-k">list</span> <span class="was-p">' + F.money(deal.listPrice) + '</span></span>' +
+          '<span class="off" title="saving off the ' + esc(F.money(deal.listPrice)) + ' list price">' + F.discount(deal.discountPct) + '</span>' +
         '</div>' +
+        '<p class="evidence"><span class="sr">' + esc(label) + ': </span>' + esc(hint) + '</p>' +
         '<p class="note">' + esc(deal.note) + '</p>' +
         '<div class="deal-foot">' +
           '<span class="checked">checked ' + esc(F.checked(deal.checkedAt)) + '</span>' +
@@ -53,11 +56,13 @@
     var all = F.countBy(allDeals, "signal");
     var shown = F.countBy(shownDeals, "signal");
     var parts = F.SIGNALS.map(function (s) {
-      var text = s.label + ' <span class="n">' + (shown[s.key] || 0) + '/' + (all[s.key] || 0) + '</span>';
-      return '<span class="verdict ' + s.key + '">' + text + '</span>';
+      return '<span class="key-item">' +
+        '<span class="verdict ' + s.key + '">' + s.label + '</span>' +
+        '<span class="key-n">' + (shown[s.key] || 0) + '/' + (all[s.key] || 0) + '</span>' +
+        '<span class="key-t">' + esc(s.hint) + '</span>' +
+      '</span>';
     });
-    var hint = F.SIGNALS.map(function (s) { return s.hint; }).join(" · ");
-    return parts.join("") + '<span class="hint">' + esc(hint) + '</span>';
+    return '<span class="key-lead">Signal key</span>' + parts.join("");
   }
 
   window.DEAL_RENDER = { card: card, grid: grid, legend: legend, esc: esc };

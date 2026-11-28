@@ -39,24 +39,22 @@
     </div>
 
     <div class="chips cats" id="cats" role="group" aria-label="Filter by category"></div>
+    <div class="chips stores" id="stores" role="group" aria-label="Filter by store"></div>
 
     <div class="field-row second">
-      <label class="select-wrap" for="store"><span>Store</span>
-        <select id="store"></select>
-      </label>
       <div class="chips" id="discounts" role="group" aria-label="Filter by minimum discount"></div>
       <p class="count" id="count" aria-live="polite">42 of 42 deals</p>
     </div>
   </section>
 
-  <div class="legend" id="legend" aria-label="Verdict key"></div>
+  <div class="legend" id="legend" aria-label="Signal key"></div>
 
   <section class="grid" id="deals" aria-label="Deals"></section>
   <p class="empty" id="empty" hidden>No deals match those filters. <button type="button" id="reset">Clear filters</button></p>
 </main>
 
 <footer class="wrap foot">
-  <p>42 prices read from DealNews listings on 28 Nov 2026, 15:20 UTC. Every card links straight to the store page; the store link may still carry the listing's tracking parameters. Verdicts compare the sale price with the price evidence reported in the listing.</p>
+  <p>42 prices read from DealNews listings on 28 Nov 2026, 15:20 UTC. Every card links straight to the store page; the store link may still carry the listing's tracking parameters. The struck-through price is the list price named in the listing; the percentage is the saving against that list price. Verdicts compare the sale price with the price evidence reported in the listing.</p>
 </footer>
 
 <script src="data.js"></script>

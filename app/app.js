@@ -9,7 +9,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var q = $("q");
   var sort = $("sort");
-  var store = $("store");
+  var stores = $("stores");
   var cats = $("cats");
   var discounts = $("discounts");
   var grid = $("deals");
@@ -30,14 +30,24 @@
     var total = DEALS.length;
     var counts = F.countBy(DEALS, "category");
     var names = Object.keys(counts).sort(function (a, b) { return byCountThenName([a, counts[a]], [b, counts[b]]); });
-    var html = chip("all", "All", total);
-    names.forEach(function (name) { html += chip(name, name, counts[name]); });
+    var html = chip("cat", "all", "All", total);
+    names.forEach(function (name) { html += chip("cat", name, name, counts[name]); });
     cats.innerHTML = html;
   }
 
-  function chip(value, label, n) {
-    return '<button type="button" class="chip" data-cat="' + R.esc(value) + '" aria-pressed="' +
-      (state.category === value ? "true" : "false") + '">' + R.esc(label) +
+  function storeChips() {
+    var total = DEALS.length;
+    var counts = F.countBy(DEALS, "store");
+    var names = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b); });
+    var html = chip("store", "all", "All stores", total);
+    names.forEach(function (name) { html += chip("store", name, name, counts[name]); });
+    stores.innerHTML = html;
+  }
+
+  function chip(kind, value, label, n) {
+    var pressed = kind === "cat" ? state.category === value : state.store === value;
+    return '<button type="button" class="chip" data-' + kind + '="' + R.esc(value) + '" aria-pressed="' +
+      (pressed ? "true" : "false") + '">' + R.esc(label) +
       ' <span class="n">' + n + '</span></button>';
   }
 
@@ -49,19 +59,12 @@
     }).join("");
   }
 
-  function storeOptions() {
-    var counts = F.countBy(DEALS, "store");
-    var names = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b); });
-    var html = '<option value="all">All stores (' + names.length + ')</option>';
-    names.forEach(function (name) {
-      html += '<option value="' + R.esc(name) + '">' + R.esc(name) + ' (' + counts[name] + ')</option>';
-    });
-    store.innerHTML = html;
-  }
-
   function setPressed() {
     Array.prototype.forEach.call(cats.querySelectorAll("[data-cat]"), function (el) {
       el.setAttribute("aria-pressed", el.getAttribute("data-cat") === state.category ? "true" : "false");
+    });
+    Array.prototype.forEach.call(stores.querySelectorAll("[data-store]"), function (el) {
+      el.setAttribute("aria-pressed", el.getAttribute("data-store") === state.store ? "true" : "false");
     });
     Array.prototype.forEach.call(discounts.querySelectorAll("[data-min]"), function (el) {
       el.setAttribute("aria-pressed", Number(el.getAttribute("data-min")) === state.minDiscount ? "true" : "false");
@@ -106,14 +109,12 @@
     if (SORTS.indexOf(s) !== -1) state.sort = s;
     q.value = state.query;
     sort.value = state.sort;
-    store.value = state.store;
   }
 
   function resetAll() {
     state = { query: "", category: "all", store: "all", minDiscount: 0, sort: "best" };
     q.value = "";
     sort.value = "best";
-    store.value = "all";
     render();
     q.focus();
   }
@@ -128,15 +129,17 @@
     render();
   });
 
-  store.addEventListener("change", function () {
-    state.store = store.value;
-    render();
-  });
-
   cats.addEventListener("click", function (event) {
     var button = event.target.closest("[data-cat]");
     if (!button) return;
     state.category = button.getAttribute("data-cat");
+    render();
+  });
+
+  stores.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-store]");
+    if (!button) return;
+    state.store = button.getAttribute("data-store");
     render();
   });
 
@@ -158,8 +161,8 @@
   document.getElementById("stat-deals").textContent = DEALS.length;
   document.getElementById("stat-stores").textContent = Object.keys(F.countBy(DEALS, "store")).length;
   categoryChips();
+  storeChips();
   discountChips();
-  storeOptions();
   readState();
   render();
 })();

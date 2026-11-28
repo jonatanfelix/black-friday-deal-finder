@@ -226,7 +226,6 @@ select:focus {
   outline: 3px solid rgba(230, 59, 18, .28);
   outline-offset: 1px;
 }
-#store { max-width: 210px; }
 
 .chips {
   display: flex;
@@ -236,6 +235,7 @@ select:focus {
 }
 
 .cats { margin-top: 10px; }
+.stores { margin-top: 7px; }
 
 .chip {
   display: inline-flex;
@@ -302,21 +302,33 @@ select:focus {
 
 .legend {
   display: flex;
-  align-items: center;
-  gap: 6px 8px;
+  align-items: baseline;
+  gap: 5px 14px;
   flex-wrap: wrap;
-  padding: 11px 0 0;
+  padding: 10px 0 0;
   color: var(--muted);
   font-size: 10.5px;
   line-height: 1.5;
 }
 .legend .verdict { font-size: 9px; }
-.legend .n {
+.key-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+.key-lead {
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.key-n {
   color: var(--muted);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.legend .hint { color: #7a7265; }
 
 /* deals */
 
@@ -414,9 +426,18 @@ select:focus {
 .was {
   color: var(--muted);
   font-size: 12px;
-  text-decoration: line-through;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
+
+.was-k {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.was-p { text-decoration: line-through; }
 
 .off {
   margin-left: auto;
@@ -428,6 +449,14 @@ select:focus {
   font-weight: 850;
   letter-spacing: .01em;
   font-variant-numeric: tabular-nums;
+}
+
+.evidence {
+  margin: 0;
+  color: #4f4638;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.35;
 }
 
 .note {
@@ -539,22 +568,23 @@ select:focus {
   select { flex: 1; max-width: none; height: 40px; }
   input[type="search"] { height: 42px; }
 
-  .cats {
+  .cats, .stores {
     flex-wrap: nowrap;
     overflow-x: auto;
     margin: 9px -14px 0;
     padding: 0 14px 4px;
     scrollbar-width: none;
   }
-  .cats::-webkit-scrollbar { display: none; }
+  .cats::-webkit-scrollbar, .stores::-webkit-scrollbar { display: none; }
+  .stores { margin-top: 5px; }
 
   .field-row.second { margin-top: 7px; }
-  #store { max-width: none; }
   #discounts { flex: 1 1 100%; }
   .count { margin-left: 0; }
 
-  .legend { padding-top: 9px; font-size: 10px; }
-  .legend .hint { flex-basis: 100%; }
+  .legend { gap: 3px 9px; padding-top: 8px; font-size: 9.5px; }
+  .legend .verdict { font-size: 8.5px; }
+  .key-lead, .key-n { display: none; }
 
   .grid { grid-template-columns: 1fr; gap: 10px; padding-bottom: 22px; }
   .product { font-size: 15.5px; }
