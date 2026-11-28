@@ -91,7 +91,7 @@
     var filtered = F.filterDeals(DEALS, state);
     var sorted = F.sortDeals(filtered, state.sort);
     grid.innerHTML = R.grid(sorted);
-    count.textContent = sorted.length + " of " + DEALS.length + " deals";
+    count.innerHTML = "<b>" + sorted.length + "</b> of " + DEALS.length + " deals";
     legend.innerHTML = R.legend(DEALS, sorted);
     empty.hidden = sorted.length !== 0;
     setPressed();
