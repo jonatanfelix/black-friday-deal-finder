@@ -17,6 +17,9 @@
   var legend = $("legend");
   var empty = $("empty");
   var reset = $("reset");
+  var filtersToggle = $("filters-toggle");
+  var filtersN = $("filters-n");
+  var filtersSection = filtersToggle.closest(".filters");
 
   var state = { query: "", category: "all", store: "all", minDiscount: 0, sort: "best" };
   var SORTS = ["best", "discount", "price-asc", "price-desc"];
@@ -71,6 +74,19 @@
     });
   }
 
+  function setFilterCount() {
+    var active = (state.category !== "all" ? 1 : 0) + (state.store !== "all" ? 1 : 0);
+    filtersN.textContent = active;
+    filtersToggle.setAttribute("aria-label", "Filters, " + active + " active");
+  }
+
+  function closeChipsOnPhone() {
+    if (window.matchMedia("(max-width: 720px)").matches) {
+      filtersToggle.setAttribute("aria-expanded", "false");
+      filtersSection.classList.remove("chips-open");
+    }
+  }
+
   function render() {
     var filtered = F.filterDeals(DEALS, state);
     var sorted = F.sortDeals(filtered, state.sort);
@@ -79,6 +95,7 @@
     legend.innerHTML = R.legend(DEALS, sorted);
     empty.hidden = sorted.length !== 0;
     setPressed();
+    setFilterCount();
     saveState();
   }
 
@@ -134,6 +151,7 @@
     if (!button) return;
     state.category = button.getAttribute("data-cat");
     render();
+    closeChipsOnPhone();
   });
 
   stores.addEventListener("click", function (event) {
@@ -141,6 +159,7 @@
     if (!button) return;
     state.store = button.getAttribute("data-store");
     render();
+    closeChipsOnPhone();
   });
 
   discounts.addEventListener("click", function (event) {
@@ -148,6 +167,12 @@
     if (!button) return;
     state.minDiscount = Number(button.getAttribute("data-min"));
     render();
+  });
+
+  filtersToggle.addEventListener("click", function () {
+    var open = filtersToggle.getAttribute("aria-expanded") === "true";
+    filtersToggle.setAttribute("aria-expanded", open ? "false" : "true");
+    filtersSection.classList.toggle("chips-open", !open);
   });
 
   reset.addEventListener("click", resetAll);

@@ -36,9 +36,12 @@
         '</div>' +
         '<p class="evidence"><span class="sr">' + esc(label) + ': </span>' + esc(hint) + '</p>' +
         '<p class="note">' + esc(deal.note) + '</p>' +
-        '<div class="deal-foot">' +
+        '<p class="prov">' +
           '<span class="checked">checked ' + esc(F.checked(deal.checkedAt)) + '</span>' +
+          '<span class="dot" aria-hidden="true">&#183;</span>' +
           '<a class="src" href="' + sourceUrl + '" target="_blank" rel="noopener" title="Source listing">via ' + sourceName + '</a>' +
+        '</p>' +
+        '<div class="deal-foot">' +
           '<a class="go" href="' + url + '" target="_blank" rel="noopener">View at ' + esc(deal.store) + ' <span aria-hidden="true">&#8599;</span></a>' +
         '</div>' +
       '</article>'
